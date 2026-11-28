@@ -2,12 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { PasswordInput } from "./PasswordInput";
 
 const inputClass =
     "min-h-11 w-full rounded-lg border border-outline bg-surface-container-lowest px-3 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-tertiary focus:outline-2 focus:outline-tertiary";
 
+// Same look as the email field, with room on the right for the eye button.
+const passwordInputClass =
+    "min-h-11 w-full rounded-lg border border-outline bg-surface-container-lowest pr-12 pl-3 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-tertiary focus:outline-2 focus:outline-tertiary";
+
 export function LoginForm() {
     const router = useRouter();
+    const [password, setPassword] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
 
@@ -24,7 +30,7 @@ export function LoginForm() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     email: form.get("email"),
-                    password: form.get("password"),
+                    password,
                 }),
             });
 
@@ -64,13 +70,14 @@ export function LoginForm() {
                 <label htmlFor="password" className="text-xs font-medium">
                     Password<span aria-hidden="true" className="text-error"> *</span>
                 </label>
-                <input
+                <PasswordInput
                     id="password"
                     name="password"
-                    type="password"
+                    value={password}
+                    onChange={setPassword}
                     autoComplete="current-password"
                     required
-                    className={inputClass}
+                    inputClassName={passwordInputClass}
                 />
             </div>
 

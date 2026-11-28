@@ -3,6 +3,7 @@ import { db } from "./db";
 
 // One report, only if it belongs to this camp. Returns null otherwise, so a
 // case worker cannot open another camp's report by guessing an id.
+// aiRiskRationale is deliberately not selected: it is for audit only.
 export async function getReportDetail(campId: string, id: string) {
     return db.report.findFirst({
         where: { id, campId },
@@ -24,7 +25,6 @@ export async function getReportDetail(campId: string, id: string) {
             transcriptText: true,
             aiClassificationStatus: true,
             aiRiskLevel: true,
-            aiRiskRationale: true,
             humanRiskLevel: true,
             assignedAt: true,
             closedAt: true,

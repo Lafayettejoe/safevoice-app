@@ -43,6 +43,12 @@ export async function authenticateUser(
 
     if (!user || !user.isActive || !passwordMatches) return null;
 
+    // Shown on the Accounts page.
+    await db.user.update({
+        where: { id: user.id },
+        data: { lastLoginAt: new Date() },
+    });
+
     return {
         id: user.id,
         role: user.role,

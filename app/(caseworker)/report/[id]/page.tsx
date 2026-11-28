@@ -168,17 +168,10 @@ export default async function ReportDetailPage({
                         ) : (
                             <>
                                 <RiskBadge level={risk} source={riskSource} />
-                                {report.aiRiskRationale && (
-                                    <p className="mt-3 text-base">
-                                        {riskSource === "HUMAN" && report.aiRiskLevel
-                                            ? `The computer suggested ${report.aiRiskLevel.toLowerCase()} risk: `
-                                            : ""}
-                                        {report.aiRiskRationale}
-                                    </p>
-                                )}
                                 <p className="mt-3 text-sm text-on-surface-variant">
-                                    The level comes from a computer program and is only a
-                                    suggestion. A case worker makes the decision.
+                                    {riskSource === "HUMAN"
+                                        ? "Set by a case worker."
+                                        : "The level comes from a computer program and is only a suggestion. A case worker makes the decision."}
                                 </p>
                             </>
                         )}

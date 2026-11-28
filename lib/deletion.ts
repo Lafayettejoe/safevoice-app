@@ -60,7 +60,7 @@ export async function deleteExpiredReports(): Promise<DeletionResult> {
         // The report is already gone, so a failed audit write is only logged.
         try {
             await writeAuditLog({
-                action: "REPORT_DELETED",
+                action: "REPORT_AUTO_DELETED",
                 entityType: "Report",
                 entityId: report.id,
                 metadata: { cause: "RETENTION_EXPIRED" },

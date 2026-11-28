@@ -29,38 +29,60 @@ function Icon({ children }: { children: ReactNode }) {
 }
 
 // Only pages that exist are listed, so no link leads to a 404.
-const SECTIONS: NavSection[] = [
-    {
-        label: "Workspace",
-        items: [
-            {
-                href: "/dashboard",
-                label: "Dashboard",
-                matchPrefixes: ["/dashboard"],
-                icon: (
-                    <Icon>
-                        <rect x="3" y="3" width="7" height="9" rx="1" />
-                        <rect x="14" y="3" width="7" height="5" rx="1" />
-                        <rect x="14" y="12" width="7" height="9" rx="1" />
-                        <rect x="3" y="16" width="7" height="5" rx="1" />
-                    </Icon>
-                ),
-            },
-            {
-                href: "/inbox",
-                label: "Inbox",
-                // An open report belongs to the inbox, so keep Inbox highlighted there.
-                matchPrefixes: ["/inbox", "/report/"],
-                icon: (
-                    <Icon>
-                        <path d="M22 12h-6l-2 3h-4l-2-3H2" />
-                        <path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z" />
-                    </Icon>
-                ),
-            },
-        ],
-    },
-];
+const WORKSPACE: NavSection = {
+    label: "Workspace",
+    items: [
+        {
+            href: "/dashboard",
+            label: "Dashboard",
+            matchPrefixes: ["/dashboard"],
+            icon: (
+                <Icon>
+                    <rect x="3" y="3" width="7" height="9" rx="1" />
+                    <rect x="14" y="3" width="7" height="5" rx="1" />
+                    <rect x="14" y="12" width="7" height="9" rx="1" />
+                    <rect x="3" y="16" width="7" height="5" rx="1" />
+                </Icon>
+            ),
+        },
+        {
+            href: "/inbox",
+            label: "Inbox",
+            // An open report belongs to the inbox, so keep Inbox highlighted there.
+            matchPrefixes: ["/inbox", "/report/"],
+            icon: (
+                <Icon>
+                    <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+                    <path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z" />
+                </Icon>
+            ),
+        },
+    ],
+};
+
+// Shown to camp administrators only.
+const ADMINISTRATION: NavSection = {
+    label: "Administration",
+    items: [
+        {
+            href: "/accounts",
+            label: "Accounts",
+            matchPrefixes: ["/accounts"],
+            icon: (
+                <Icon>
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </Icon>
+            ),
+        },
+    ],
+};
+
+function sectionsFor(role: string): NavSection[] {
+    return role === "CAMP_ADMIN" ? [WORKSPACE, ADMINISTRATION] : [WORKSPACE];
+}
 
 function Brand() {
     return (
@@ -99,14 +121,16 @@ function initialsOf(name: string): string {
 
 function NavSections({
     pathname,
+    role,
     onNavigate,
 }: {
     pathname: string;
+    role: string;
     onNavigate?: () => void;
 }) {
     return (
         <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-2">
-            {SECTIONS.map((section) => (
+            {sectionsFor(role).map((section) => (
                 <div key={section.label} className="mb-4">
                     <p className="px-3 pb-1 text-xs font-semibold tracking-wide text-on-surface-variant uppercase">
                         {section.label}
@@ -239,7 +263,7 @@ export function StaffSidebar({
                 <div className="px-5 py-5">
                     <Brand />
                 </div>
-                <NavSections pathname={pathname} />
+                <NavSections pathname={pathname} role={role} />
                 <Profile displayName={displayName} role={role} />
             </aside>
 
@@ -316,6 +340,7 @@ export function StaffSidebar({
                         </div>
                         <NavSections
                             pathname={pathname}
+                            role={role}
                             onNavigate={() => setMenuOpen(false)}
                         />
                         <Profile displayName={displayName} role={role} />
