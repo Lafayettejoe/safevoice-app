@@ -21,6 +21,44 @@ export const ROLE_LABEL: Record<string, string> = {
     CAMP_ADMIN: "Camp administrator",
 };
 
+export const AGE_BAND_LABEL: Record<string, string> = {
+    UNDER_15: "Under 15",
+    AGE_15_TO_17: "15 to 17",
+    AGE_18_TO_24: "18 to 24",
+    AGE_25_TO_34: "25 to 34",
+    AGE_35_PLUS: "35 or older",
+    PREFER_NOT_TO_SAY: "Prefers not to say",
+};
+
+export const TIMING_OF_DAY_LABEL: Record<string, string> = {
+    DAY: "In the daytime",
+    NIGHT: "At night",
+    UNSURE: "Not sure",
+};
+
+export const RECENCY_LABEL: Record<string, string> = {
+    RECENT: "Recently",
+    SOME_TIME_AGO: "Some time ago",
+    LONG_TIME_AGO: "A long time ago",
+};
+
+export const LANGUAGE_LABEL: Record<string, string> = {
+    ENGLISH: "English",
+    HAUSA: "Hausa",
+    YORUBA: "Yoruba",
+    IGBO: "Igbo",
+    PIDGIN: "Pidgin",
+};
+
+// The pre-written updates a survivor can see with her reference code.
+export const STATUS_UPDATE_LABEL: Record<string, string> = {
+    CASE_RECEIVED: "Case received",
+    CASE_ASSIGNED: "Case assigned to a case worker",
+    REFERRAL_MADE: "Referral made",
+    REFERRAL_FAILED: "Referral could not be completed",
+    CASE_CLOSED: "Case closed",
+};
+
 export function incidentSummary(types: string[]): string {
     if (types.length === 0) return "No type chosen";
     return types.map((type) => INCIDENT_LABEL[type] ?? type).join(", ");

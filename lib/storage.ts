@@ -64,15 +64,28 @@ export async function uploadAudio(
   return key;
 }
 
-// Reads a recording back (used later for transcription).
-export async function readAudio(key: string): Promise<Uint8Array> {
+// Reads a recording and the type it was saved with.
+export async function getAudio(
+  key: string
+): Promise<{ body: Uint8Array; contentType: string }> {
   const { client, bucket } = getStorage();
   const result = await client.send(
     new GetObjectCommand({ Bucket: bucket, Key: key })
   );
 
   if (!result.Body) throw new Error("Audio file is empty");
-  return result.Body.transformToByteArray();
+
+  // Only ever hand back an audio type, whatever the storage says.
+  const type = result.ContentType ?? "";
+  return {
+    body: await result.Body.transformToByteArray(),
+    contentType: type.startsWith("audio/") ? type : "application/octet-stream",
+  };
+}
+
+// Reads just the bytes (used for transcription).
+export async function readAudio(key: string): Promise<Uint8Array> {
+  return (await getAudio(key)).body;
 }
 
 // Deletes a recording (used by the deletion job).
