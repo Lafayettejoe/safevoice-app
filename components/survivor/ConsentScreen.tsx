@@ -33,13 +33,13 @@ export function ConsentScreen() {
 
     // No token means the page was opened directly or the tab was reset.
     useEffect(() => {
-        if (readSessionToken() === null) router.replace("/");
+        if (readSessionToken() === null) router.replace("/start");
     }, [router]);
 
     async function confirm() {
         const token = readSessionToken();
         if (token === null) {
-            router.replace("/");
+            router.replace("/start");
             return;
         }
 
@@ -73,7 +73,7 @@ export function ConsentScreen() {
     // and the browser keeps nothing.
     function leave() {
         clearSurvivorStorage();
-        router.replace("/");
+        router.replace("/start");
     }
 
     if (status === "error") {

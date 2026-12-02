@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 /* SafeVoice design tokens, light mode. Source: SafeVoice design system JSON.
-   Dark mode is not implemented: its tokens are broken in the source file. */
+   Dark mode is not implemented for the survivor pages: its tokens are broken
+   in the source file. The public landing page has its own light and dark
+   colours further down, scoped to the .landing class. */
 :root {
   --primary-color: hsl(141, 79%, 85%);
   --on-primary-color: hsl(0, 0%, 100%);
@@ -78,4 +80,86 @@
   --color-surface-container-high: var(--surface-container-high-color);
   --color-surface-container-highest: var(--surface-container-highest-color);
   --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Landing page colours (classes like bg-lp-bg, text-lp-fg). */
+  --color-lp-bg: var(--lp-bg);
+  --color-lp-fg: var(--lp-fg);
+  --color-lp-mute: var(--lp-mute);
+  --color-lp-line: var(--lp-line);
+  --color-lp-acc: var(--lp-acc);
+  --color-lp-onacc: var(--lp-onacc);
+  --color-lp-wave: var(--lp-wave);
+}
+
+/* Public landing page and guides only. Light by default, dark when the phone
+   or browser is set to dark, unless the visitor chose a mode with the switch
+   (the switch sets data-theme on the .landing element). */
+.landing {
+  --lp-bg: hsl(120, 63%, 97%);
+  --lp-fg: hsl(133, 18%, 10%);
+  --lp-mute: hsl(120, 1%, 28%);
+  --lp-line: hsl(40, 3%, 77%);
+  --lp-acc: hsl(143, 100%, 22%);
+  --lp-onacc: hsl(0, 0%, 100%);
+  --lp-wave: hsl(0, 0%, 100%);
+  --lp-b1: hsl(134, 71%, 60%);
+  --lp-b2: hsl(141, 79%, 85%);
+  --lp-b3: hsl(143, 100%, 22%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .landing:not([data-theme="light"]) {
+    --lp-bg: hsl(138, 18%, 8%);
+    --lp-fg: hsl(120, 33%, 94%);
+    --lp-mute: hsl(120, 10%, 70%);
+    --lp-line: hsl(138, 11%, 26%);
+    --lp-acc: hsl(134, 71%, 60%);
+    --lp-onacc: hsl(142, 100%, 12%);
+    --lp-wave: hsl(141, 79%, 85%);
+    --lp-b1: hsl(143, 100%, 22%);
+    --lp-b2: hsl(142, 100%, 16%);
+    --lp-b3: hsl(138, 18%, 8%);
+  }
+}
+
+.landing[data-theme="dark"] {
+  --lp-bg: hsl(138, 18%, 8%);
+  --lp-fg: hsl(120, 33%, 94%);
+  --lp-mute: hsl(120, 10%, 70%);
+  --lp-line: hsl(138, 11%, 26%);
+  --lp-acc: hsl(134, 71%, 60%);
+  --lp-onacc: hsl(142, 100%, 12%);
+  --lp-wave: hsl(141, 79%, 85%);
+  --lp-b1: hsl(143, 100%, 22%);
+  --lp-b2: hsl(142, 100%, 16%);
+  --lp-b3: hsl(138, 18%, 8%);
+}
+
+/* The switch shows a moon in light mode and a sun in dark mode. */
+.landing .icon-sun {
+  display: none;
+}
+
+.landing[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+.landing[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  .landing:not([data-theme="light"]) .icon-moon {
+    display: none;
+  }
+
+  .landing:not([data-theme="light"]) .icon-sun {
+    display: block;
+  }
+}
+
+.landing a:focus-visible,
+.landing button:focus-visible {
+  outline: 2px solid var(--lp-acc);
+  outline-offset: 3px;
 }

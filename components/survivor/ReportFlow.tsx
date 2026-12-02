@@ -36,13 +36,13 @@ export function ReportFlow() {
 
     // No token means the page was opened directly or the tab was reset.
     useEffect(() => {
-        if (readSessionToken() === null) router.replace("/");
+        if (readSessionToken() === null) router.replace("/start");
     }, [router]);
 
     async function send(audio: RecordedAudio, values: DetailsValues) {
         const token = readSessionToken();
         if (token === null) {
-            router.replace("/");
+            router.replace("/start");
             return;
         }
 
@@ -90,7 +90,7 @@ export function ReportFlow() {
     // Starting again after an expired session: nothing is kept.
     function leave() {
         clearSurvivorStorage();
-        router.replace("/");
+        router.replace("/start");
     }
 
     if (step.kind === "record") {
