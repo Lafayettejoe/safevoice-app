@@ -1,0 +1,11 @@
+{
+    "regions": [
+        "lhr1"
+    ],
+    "crons": [
+        {
+            "path": "/api/cron/delete-expired-reports",
+            "schedule": "0 2 * * *"
+        }
+    ]
+}
