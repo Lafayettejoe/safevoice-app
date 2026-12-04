@@ -88,6 +88,18 @@ Deployed on Vercel. Add every variable above in the project settings for both Pr
 - The status page gives the same answer for a wrong code and an unknown code.
 - Dependency check with `npm audit` is clean at the time of writing.
 
+## Before real use
+
+The live site is a working test deployment. Do not take real reports until every item here is done.
+
+- [ ] Replace the demo staff accounts (`admin@demo.safevoice.test`, `caseworker@demo.safevoice.test`) with real staff, then deactivate the demo ones and remove the `SEED_*` values from Vercel.
+- [ ] Replace the `Demo IDP Camp` record with the real camp's name and region.
+- [ ] Set `CONTACT_EMAIL` in `lib/site.ts`.
+- [ ] Get a native Hausa speaker to review the landing page, guides and status text.
+- [ ] Add a password change and "forgot password" flow for staff.
+- [ ] Agree with the camp's GBV case management partner who receives referrals, and add them as referral partners.
+- [ ] Do not use the `dev` database branch for the live site.
+
 ## Known gaps and limits
 
 This list is on purpose. Read it before relying on the app.
