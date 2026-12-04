@@ -2,7 +2,9 @@ import { after } from "next/server";
 import { processReport } from "../../../lib/ai/process-report";
 import { fail, ok } from "../../../lib/api-response";
 import { writeAuditLog } from "../../../lib/audit";
+import { getClientIp } from "../../../lib/client-ip";
 import { languageToDb } from "../../../lib/languages";
+import { isRateLimited } from "../../../lib/rate-limit";
 import { createReport } from "../../../lib/report";
 import { reportFieldsSchema } from "../../../lib/report-schema";
 import { hasConsent, validateSessionToken } from "../../../lib/session";
@@ -13,10 +15,24 @@ const MAX_AUDIO_BYTES = 3 * 1024 * 1024;
 const MAX_REQUEST_BYTES = MAX_AUDIO_BYTES + 100 * 1024;
 const ALLOWED_AUDIO_TYPES = ["audio/webm", "audio/ogg", "audio/mp4"];
 
+// Generous on purpose: a camp can share one network, and a retry after a
+// failed upload must never be blocked. This only stops bulk sending.
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_REPORTS_PER_IP = 20;
+
 // Includes the transcription and risk check that run after the response.
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
+    // Checked first, before any database work.
+    if (isRateLimited(`report-ip:${getClientIp(request)}`, MAX_REPORTS_PER_IP, WINDOW_MS)) {
+        return fail(
+            "RATE_LIMITED",
+            "Too many reports from this network. Please wait a few minutes and try again.",
+            429,
+        );
+    }
+
     const token = request.headers.get("x-session-token");
     if (!token) {
         return fail("SESSION_TOKEN_MISSING", "Session token is required.", 401);
