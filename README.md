@@ -100,6 +100,7 @@ The live site is a working test deployment. Do not take real reports until every
 - [ ] Add a password change and "forgot password" flow for staff.
 - [ ] Agree with the camp's GBV case management partner who receives referrals, and add them as referral partners.
 - [ ] Do not use the `dev` database branch for the live site.
+- [ ] Have a trained GBV case management professional review the risk criteria in `lib/ai/classify.ts`.
 
 ## Known gaps and limits
 
@@ -137,6 +138,7 @@ This list is on purpose. Read it before relying on the app.
 - **Transcripts in Hausa are less accurate than in English.** The case worker must always listen.
 - **The Hausa text for the landing page, guides and status page was not written by a native speaker and must be reviewed before launch.**
 - On a first visit the page may flash in English for a moment before switching to Hausa.
+- The risk suggestion is never LOW unless the survivor said it was a long time ago, the report is in English, and enough text was heard. Hausa and other non-English reports are rated at least MEDIUM. The risk criteria in `lib/ai/classify.ts` are a draft.
 
 **Hosting**
 
