@@ -75,6 +75,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     useEffect(() => {
         try {
             const saved = sessionStorage.getItem(THEME_KEY);
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- saved choice can only be read in the browser, after the page loads
             if (saved === "light" || saved === "dark") setTheme(saved);
         } catch {
             // Storage can be blocked. The page still follows the system setting.

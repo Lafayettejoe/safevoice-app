@@ -25,7 +25,8 @@ const rowBorder = "border-t border-lp-line";
 function SectionLabel({ number, children }: { number: string; children: string }) {
     return (
         <p className="text-sm font-medium uppercase text-lp-mute">
-            {number}// {children}
+            {number}
+            {"//"} {children}
         </p>
     );
 }

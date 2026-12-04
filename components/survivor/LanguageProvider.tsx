@@ -36,6 +36,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const [failed, setFailed] = useState<LanguageCode | null>(null);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- saved choice can only be read in the browser, after the page loads
         setChosen(readStoredLanguage() ?? DEFAULT_LANGUAGE);
     }, []);
 
