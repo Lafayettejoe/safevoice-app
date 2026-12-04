@@ -28,6 +28,7 @@ The site opens in Hausa and can be switched to English. It is built to work on w
 - No name, phone number or account is asked for.
 - Only one entry is kept in the browser history. This lowers the traces left behind but does not guarantee that nothing can be found on a phone.
 - The theme choice is kept in `sessionStorage`, so it is cleared when the tab closes.
+- The site can be added to a phone's home screen under the plain name "Notes", with a plain notebook icon, so the icon does not give the survivor away. The service worker keeps only fixed code and icon files. It never keeps pages, API answers, reports or recordings. Test installs from the main address, not from a long per-deploy address.
 
 ## Pages
 
@@ -120,7 +121,7 @@ This list is on purpose. Read it before relying on the app.
 - Auto-retry of failed transcription (no automatic retries; staff press retry).
 - Escalation timers, partner referral records, and the escalation admin pages.
 - A safety rating after a report. It is blocked by a missing `SurveyResponse` table.
-- An installable app (PWA) shell and offline support.
+- Reporting without a connection. The site can be added to the home screen, but sending a report still needs data. Offline, the app shows a plain "no connection" page.
 - Dark mode on the survivor screens. The public landing page has it.
 - The parity test between English and Hausa text.
 
