@@ -64,6 +64,7 @@ export async function processReport(reportId: string): Promise<void> {
     try {
         const result = await classifyReport({
             transcript,
+            language: report.language,
             ageBand: report.survivorAgeBand,
             incidentTypes: report.incidentTypes,
             timingOfDay: report.timingOfDay,
